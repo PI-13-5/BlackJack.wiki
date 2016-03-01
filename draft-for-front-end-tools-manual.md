@@ -16,3 +16,5 @@ Error:
 > touch: cannot touch ‘spec/test.js’: Permission denied
 
 Solution: in folder `WebContent` - `sudo chmod 777 spec`
+
+Change permissions for all subdirectories and files: `sudo chmod -R 777 *`
