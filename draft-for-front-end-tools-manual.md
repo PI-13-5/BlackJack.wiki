@@ -8,3 +8,11 @@ Error:
 >     at Error (native)
 
 Solution: in folder `WebContent` - `sudo chmod 777 production/**/**`
+
+2.
+
+When trying to touch file
+Error:
+> touch: cannot touch ‘spec/test.js’: Permission denied
+
+Solution: in folder `WebContent` - `sudo chmod 777 spec`
