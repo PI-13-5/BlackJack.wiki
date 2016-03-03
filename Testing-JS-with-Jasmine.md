@@ -108,7 +108,7 @@ expect(...).toBeLessThan(...);
 expect(...).not.toBeLessThan(...);
 ```
 
-Больше информации по мэтчерам пожно найти в [официальной документации по Jasmine](http://jasmine.github.io/edge/introduction.html).
+Больше информации по мэтчерам можно найти в [официальной документации по Jasmine](http://jasmine.github.io/edge/introduction.html).
 
 ### Отключение тестов
 
