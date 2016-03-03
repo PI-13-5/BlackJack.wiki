@@ -12,7 +12,8 @@ Jasmine - это BDD фреймворк для тестирования JS ко�
 Пример простого теста на Jasmine:
 
 ```javascript
-import { random } from '../js/another'; // Импортируем функцию random из файла another.js
+ // Импортируем функцию random из файла another.js
+import { random } from '../js/another';
 
 
 // Объявляем блок describe, который принимает аргументами описание и функцию.
