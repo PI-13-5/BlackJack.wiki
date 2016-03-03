@@ -13,3 +13,5 @@
 6. [Разбор инструментов Gulp](https://github.com/PI-13-5/BlackJack/wiki/Gulp-tools)
 
 7. [Правила написания и форматирования кода](https://github.com/PI-13-5/BlackJack/wiki/Code-guidelines-and-conventions)
+
+8. [Командная работа с Git и GitHub](https://github.com/PI-13-5/BlackJack/wiki/Working-with-Git-and-GitHub-in-Teams)
