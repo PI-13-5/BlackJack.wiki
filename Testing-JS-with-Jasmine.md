@@ -50,3 +50,91 @@ describe("Hello world", () => {
     });
 });
 ```
+
+
+# Мэтчеры в Jasmine
+
+Jasmine предлагает ряд различных мэтчеров (matchers) для более гибкого тестирования. Ниже представлены некоторые из них:
+
+```javascript
+// Проверка на тип объекта
+expect(...).toBe(...);
+expect(...).not.toBe(...);
+
+// Проверка на равенство
+expect(...).toEqual(...);
+expect(...).not.toEqual(...);
+
+// Проверка на содержание
+expect(...).toContain(...);
+expect(...).not.toContain(...);
+
+// Проверка на совпадение со строкой/регулярным выражением
+expect(...).toMatch(/regex/);
+expect(...).toMatch(string);
+expect(...).not.toMatch(/regex/);
+expect(...).not.toMatch(string);
+
+// Проверка объекта на undefined
+expect(...).toBeUndefined();
+expect(...).not.toBeUndefined();
+expect(...).toBeDefined();
+expect(...).not.toBeDefined();
+
+// Проверка объекта на null
+expect(...).toBeNull();
+expect(...).not.toBeNull();
+
+// Проверка булевого значения
+expect(...).toBeTruthy();
+expect(...).not.toBeTruthy();
+expect(...).toBeFalsy();
+expect(...).not.toBeFalsy();
+
+// Арифметические сравнения
+expect(...).toBeGreaterThan(...);
+expect(...).not.toBeGreaterThan(...);
+expect(...).toBeLessThan(...);
+expect(...)not.toBeLessThan(...);
+```
+
+Больше информации по мэтчерам пожно найти в [официальной документации по Jasmine](http://jasmine.github.io/edge/introduction.html).
+
+### Отключение тестов
+
+Чтобы отключить отдельный тесты (игнорировать их при запуске `gulp jasmine`), к определению блока можно добавить символ `x`:
+
+1. игнорируем блок `describe`: `xdescribe`
+
+2. игнорируем блок `it`: `xit`
+
+Также, для того чтобы обозначить тест как незаконченный, можно внутри блока `it` выставть функцию `pending`. Название теста будет отображаться при прогонке всех тестов в консоли, но результат теста с вызванной функцией `pending` засчитываться не будет. Ниже представлен простой пример:
+
+```javascript
+import { helloWorld } from '../js/helloWorld.js';
+
+describe("Hello world", () => {
+    it("says world", () => {
+        expect(helloWorld()).toContain("world");
+        pending('this is why it is pending'); // Объявляем данный тест незаконченным
+    });
+
+    // Игнорируем данный тест.
+    xit("says hello", () => {
+        expect(helloWorld()).toEqual("Hello world!");
+    });
+});
+
+// Игнорируем весю группу тестов
+xdescribe("Hello world", () => {
+    it("says world", () => {
+        expect(helloWorld()).toContain("world");
+    });
+});
+```
+
+# Заключение
+
+Нужно заметить, что блоки `describe` можно вкладывать друг в друга. Также, описания к блокам должны быть понятными и отображать смысл группы или теста.
+
+В [официальной документации по Jasmine](http://jasmine.github.io/2.0/introduction.html) примедено намного больше примеров, чем в данном гайде, а сам фреймворк предлагает намного больше возможностей, чем было описано выше.
