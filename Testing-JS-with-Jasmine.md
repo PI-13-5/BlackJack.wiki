@@ -12,7 +12,7 @@ Jasmine - это BDD фреймворк для тестирования JS ко�
 Пример простого теста на Jasmine:
 
 ```javascript
- // Импортируем функцию random из файла another.js
+// Импортируем функцию random из файла another.js
 import { random } from '../js/another';
 
 
@@ -31,6 +31,22 @@ describe('test suit example', () => {
         // мы ожидаем, что значение testVar, полученное из нашей функции,
         // не будет равным null.
         expect(testVar).not.toBeNull();
+    });
+});
+```
+
+Еще пример:
+
+```javascript
+import { helloWorld } from '../js/helloWorld.js';
+
+describe("Hello world", () => {
+    it("says world", () => {
+        expect(helloWorld()).toContain("world");
+    });
+
+    it("says hello", () => {
+        expect(helloWorld()).toEqual("Hello world!");
     });
 });
 ```
