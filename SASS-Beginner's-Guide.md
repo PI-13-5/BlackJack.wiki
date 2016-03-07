@@ -72,7 +72,7 @@ p {
     width: calc-container-width(500px, 1200px);
 }
 ```
-Также, SASS Предлагает некоторые функции из коробки, например `darken(color, amount)`, `lighten(color, amount)`, `saturate(color, amount)`, `desaturate(color, amount)`, `alpha(color)` и другие.
+Также, SASS предлагает некоторые функции из коробки, например `darken(color, amount)`, `lighten(color, amount)`, `saturate(color, amount)`, `desaturate(color, amount)`, `alpha(color)` и другие.
 
 Миксины и функции в нашем проекте должны размещатсья в файле `sass/helpers/_mixins.scss`.
 
