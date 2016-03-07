@@ -21,6 +21,97 @@ a {
     font-family: $my-var3;
 }
 ```
+В нашем проекте переменные стоит объявлять в файле `sass/helpers/_variables.scss`.
 
-# Примести (миксины)
+# Примести (миксины) и функции
 
+## Миксины
+
+Примеси или миксины в SASS - это как-бы функции, которые позволяют переиспользовать повторяющийся css код, дают возможности выпонлять различные преобразования, могут иметь входные параметры. В отличие от чистых функций, миксины просто выводят значение, полученное из миксина, а не возвращает его.
+
+Пример миксина:
+
+```sass
+@mixin general-transition {
+    -webkit-transition: .3s all ease-in;
+    -moz-transition: .3s all ease-in;
+    -ms-transition: .3s all ease-in;
+    -o-transition: .3s all ease-in;
+    transition: .3s all ease-in;
+}
+
+@mixin big-paragraph ($color, $size) {
+    color: $color;
+    font-size: $size;
+}
+```
+
+Использование:
+
+```sass
+p {
+    @include big-paragraph(#777, 2.5em);
+    font-family: Tahoma, sans-serif;
+}
+```
+
+## Функции
+
+Функции в SASS похожи на миксины, однако функции *возвращают* значение, а не выводят его прямиком в css-правило. Функции целесообразно использовать, например, для вычислений размерностей, либо каких-то других числовых значений.
+
+Пример объявления функции:
+```sass
+@function calc-container-width($target, $container) {
+  @return ($target / $container) * 100%;
+}
+```
+
+Пример использования:
+```sass
+.container {
+    width: calc-container-width(500px, 1200px);
+}
+```
+
+
+Миксины и функции в нашем проекте должны размещатсья в файле `sass/helpers/_mixins.scss`.
+
+# Наследование
+
+Наследование в SASS используется для расширения одного css-правила другим. Возьмём пример из официального гайда:
+
+```sass
+.message {
+    border: 1px solid #ccc;
+    padding: 10px;
+    color: #333;
+}
+
+.success {
+    @extend .message;
+    border-color: green;
+}
+
+.error {
+    @extend .message;
+    border-color: red;
+}
+```
+
+После компиляции в css код примет следующий вид:
+
+```css
+.message, .success, .error, .warning {
+    border: 1px solid #cccccc;
+    padding: 10px;
+    color: #333;
+}
+
+.success {
+    border-color: green;
+}
+
+.error {
+    border-color: red;
+}
+```
