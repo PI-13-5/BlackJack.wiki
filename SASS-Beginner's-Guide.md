@@ -72,7 +72,7 @@ p {
     width: calc-container-width(500px, 1200px);
 }
 ```
-
+Также, SASS Предлагает некоторые функции из коробки, например `darken(color, amount)`, `lighten(color, amount)`, `saturate(color, amount)`, `desaturate(color, amount)`, `alpha(color)` и другие.
 
 Миксины и функции в нашем проекте должны размещатсья в файле `sass/helpers/_mixins.scss`.
 
@@ -115,3 +115,65 @@ p {
     border-color: red;
 }
 ```
+
+# Циклы и условия
+
+Циклы и условия в SASS работают также, как и в любом другом языке программирования. С помощью циклов удобно генерировать повторяющиеся классы, сетки и т.д.
+
+Примеры циклов:
+
+```sass
+$colors: $color1, $color2, $color3, $color4;
+
+@for $i from 1 through length($colors) {
+    li:nth-child(#{$i}) {
+      color: nth($colors, $i);
+    } 
+}
+``` 
+
+После компиляции код, приведённый выше, превратится в 4 отдельных css селектора.
+
+Приведём пример, работающий аналогично, но с циклом `@each`:
+
+```sass
+$colors: $color1, $color2, $color3, $color4;
+
+@each $color in $colors {
+    li {
+        color: $color;
+    }
+}
+```
+
+Пример с циклом `@while`:
+
+```sass
+$colors: $color1, $color2, $color3, $color4;
+$colors-len: length($colors);
+
+@while $colors-len > 0 {
+    li {
+        color: nth($colors, $colors-len)
+    }
+    $colors-len: $colors-len - 1;
+}
+```
+
+И, напоследок, пример условий `@if-@else`:
+
+```sass
+$time: morning;
+
+a {
+    @if $time == morning {
+      color: red;
+    } @else if $time == afternoon {
+      color: blue;
+    } @else {
+      color: grey;
+    }
+}
+```
+
+# Вложенности
